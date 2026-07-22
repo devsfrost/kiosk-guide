@@ -4,10 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "npm run offline:generate && next dev",
+    "predev:turbo": "npm run db:prepare",
     "dev:turbo": "next dev --turbopack",
+    "predev:clean": "npm run db:prepare",
     "dev:clean": "lsof -ti:3000 | xargs kill -9 2>/dev/null || true; rm -rf .next && next dev",
+    "predev:clean:turbo": "npm run db:prepare",
     "dev:clean:turbo": "lsof -ti:3000 | xargs kill -9 2>/dev/null || true; rm -rf .next && next dev --turbopack",
     "build": "npm run offline:generate && next build",
+    "preoffline:generate": "npm run db:prepare",
     "offline:generate": "tsx scripts/generate-offline-data.ts",
     "start": "next start",
     "lint": "eslint",
@@ -16,6 +20,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
+    "db:check": "prisma validate && prisma migrate status",
+    "db:prepare": "npm run db:generate && npm run db:check",
     "postinstall": "prisma generate"
   },
   "dependencies": {

@@ -34,6 +34,24 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) for the kiosk interface.
 
+### After pulling database changes
+
+When a pull includes changes under `prisma/`, regenerate the local client and
+apply the committed migrations before starting the application:
+
+```bash
+npm install
+npx prisma migrate deploy
+npx prisma migrate status
+npm run dev
+```
+
+Development startup regenerates Prisma Client and performs a read-only migration
+status check. It does not apply migrations automatically. If startup reports
+pending migrations, apply them explicitly before retrying. Do not run
+`npm run db:seed` merely to apply migrations; seeding is a separate, intentional
+data operation.
+
 ## Admin Access
 
 - URL: [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
@@ -64,6 +82,10 @@ DATABASE_URL="postgresql://user:password@localhost:5432/kiosk_guide?schema=publi
 npm run db:migrate
 npm run db:seed
 ```
+
+Use `npm run db:check` to validate the Prisma schema and confirm that the local
+database has no pending migrations. `npm run db:prepare` regenerates Prisma
+Client and then performs that check.
 
 **Production / server (Docker, VPS):**
 
